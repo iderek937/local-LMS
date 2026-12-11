@@ -15,3 +15,7 @@ export function getBaseName(name: string): string {
   const i = name.lastIndexOf('.');
   return i === -1 ? '' : name.slice(0, i);
 }
+
+export function shouldSkipEntry(name: string): boolean {
+  return name.startsWith('.') || name === 'Thumbs.db' || name === 'desktop.ini';
+}

@@ -1,6 +1,6 @@
 import type { Course, Lesson, Section } from "../types";
-import { getBaseName, getExtension } from "./fs";
-import { detectLessonType } from "./fileTypes";
+import { getBaseName, getExtension, shouldSkipEntry } from "./fs";
+import { detectLessonType, isSupportedLesson } from "./fileTypes";
 import { sortByName } from "./sort";
 
 type DirHandle = FileSystemDirectoryHandle;
@@ -9,7 +9,7 @@ type FileHandle = FileSystemFileHandle;
 async function listEntries(dir: DirHandle): Promise<Array<[string, FileSystemHandle]>> {
   const entries: Array<[string, FileSystemHandle]> = [];
   for await (const [name, handle] of dir.entries()) {
-    entries.push([name, handle]);
+    if(!shouldSkipEntry(name)) entries.push([name, handle]);
   }
   return entries;
 }
@@ -31,7 +31,7 @@ async function scanSection(dir: DirHandle, coursePath: string): Promise<Section>
   const lessons: Lesson[] = [];
 
   for (const [, handle] of entries) {
-    if (handle.kind === 'file') {
+    if (handle.kind === 'file' && isSupportedLesson(handle.name)) {
       lessons.push(makeLesson(handle as FileHandle, `${coursePath}/${dir.name}`));
     }
   }
