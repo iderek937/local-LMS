@@ -1,4 +1,3 @@
-
 import type { Course, Lesson, Section } from "../types";
 import { getBaseName, getExtension } from "./fs";
 import { detectLessonType } from "./fileTypes";
@@ -76,15 +75,12 @@ async function scanCourse(dir: DirHandle): Promise<Course> {
 export async function scanCourses(root: DirHandle): Promise<Course[]> {
   const entries = await listEntries(root);
   const courses: Course[] = [];
-  console.log(entries);
 
   for (const [, handle] of entries) {
-    console.log(handle)
     if (handle.kind === 'directory') {
       courses.push((await scanCourse(handle as DirHandle)));
     }
   }
-  console.log(courses);
 
   return courses;
 }

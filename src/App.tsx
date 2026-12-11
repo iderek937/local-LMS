@@ -14,12 +14,10 @@ function AppInner() {
 
   const loadFromHandle = useCallback(async (handle: FileSystemDirectoryHandle) => {
     const scanned = await scanCourses(handle);
-    console.log(scanned);
     setCourses(scanned);
     setRootHandle(handle);
     setRootName(handle.name);
     setError(null);
-    console.log(courses);
   }, []);
 
   const handleOpenDirectory = async () => {
@@ -30,7 +28,7 @@ function AppInner() {
 
     try {
       const handle = await pickDirectory();
-      console.log(handle);
+
       await loadFromHandle(handle);
     } catch (e: unknown) {
       if (e instanceof DOMException && e.name === 'AbortError') return;

@@ -19,8 +19,11 @@ const CoursePage = ({ courses }: CoursePageProps) => {
   }
 
   return (
-    <div className="grid h-[calc(100vh-61px)] grid-cols-[320px_1fr]">
-      <aside className="overflow-y-auto border-r border-zinc-800 p-3">
+    <div className="grid h-[calc(100vh-61px)] grid-cols-[1fr_320px]">
+      <main className="overflow-y-auto p-4">
+      </main>
+
+      <aside className="overflow-y-auto border-l border-zinc-800 p-3">
         <div className="mb-3">
           <Link to="/" className="text-sm text-zinc-400 hover:text-zinc-200">
             ← All courses
@@ -30,9 +33,6 @@ const CoursePage = ({ courses }: CoursePageProps) => {
 
         <CourseTree course={course} />
       </aside>
-
-      <main className="overflow-y-auto p-4">
-      </main>
     </div>
   )
 }
