@@ -1,10 +1,13 @@
-import type { Course, Section } from "../types"
+import type { Course, Lesson, Section } from "../types"
 
 type Props = {
   course: Course;
+  onSelect: (lesson: Lesson) => void;
 };
 
-const CourseTree = ({ course }: Props) => {
+const icon: Record<string, string> = { video: '🎬 ', pdf: '📄', note: '📝', other: '📎 ' };
+
+const CourseTree = ({ course, onSelect }: Props) => {
   if (course.sections.length === 1 && course.sections[0].name === 'General') {
     const section: Section = course.sections[0];
 
@@ -16,8 +19,11 @@ const CourseTree = ({ course }: Props) => {
               {section.lessons.map((lesson) => {
                 return (
                   <li key={lesson.id}>
-                    <button className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-sm">
-                      <span>----{lesson.title}</span>
+                    <button
+                      onClick={() => onSelect(lesson)}
+                      className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-sm">
+                      <span>{icon[lesson.type]}</span>
+                      <span>{lesson.title}</span>
                     </button>
                   </li>
                 )
@@ -30,19 +36,23 @@ const CourseTree = ({ course }: Props) => {
   }
 
   return (
-    <div>
+    <div className="space-y-4">
       {course.sections.map((section) => {
         return (
           <div key={section.id}>
             <div className="mb-1 flex items-center justify-between text-sm font-medium text-zinc-300">
               <span>{section.name}</span>
             </div>
-            <ul className="space-y-1">
+            <ul className="space-y-2">
               {section.lessons.map((lesson) => {
                 return (
                   <li key={lesson.id}>
-                    <button className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-sm">
-                      <span>----{lesson.title}</span>
+                    <button
+                      onClick={() => onSelect(lesson)}
+                      className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-sm"
+                    >
+                      <span>{icon[lesson.type]}</span>
+                      <span>{lesson.title}</span>
                     </button>
                   </li>
                 )

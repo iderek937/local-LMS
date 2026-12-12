@@ -7,7 +7,7 @@ const NOTE = new Set(['.md', '.markdown', '.txt']);
 
 export function detectLessonType(name: string): LessonType {
   const ext = getExtension(name);
-  console.log(ext)
+
   if (VIDEO.has(ext)) return 'video';
   if (PDF.has(ext)) return 'pdf';
   if (NOTE.has(ext)) return 'note';

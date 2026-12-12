@@ -2,7 +2,7 @@ import { useCallback, useState } from "react"
 import { pickDirectory, supportsFileSystemAccess } from "./lib/fs"
 import type { Course } from "./types.ts";
 import { scanCourses } from "./lib/scanner";
-import { BrowserRouter, Route, Routes } from "react-router";
+import { BrowserRouter, Link, Route, Routes } from "react-router";
 import HomePage from "./pages/HomePage.tsx";
 import CoursePage from "./pages/CoursePage.tsx";
 
@@ -40,7 +40,7 @@ function AppInner() {
   return (
     <div className="min-h-full">
       <header className="flex items-center gap-3 px-4 py-3">
-        <div className="text-lg font-semibold">Local LMS</div>
+        <Link to="/" className="text-lg font-semibold">Local LMS</Link>
         <div className="">
           <button className="rounded bg-indigo-600 px-3 py-1.5 text-sm font-medium text-zinc-100"
             onClick={handleOpenDirectory}
