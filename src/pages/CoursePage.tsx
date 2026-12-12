@@ -21,7 +21,7 @@ const CoursePage = ({ courses }: CoursePageProps) => {
   const lessonId = rest?.startsWith('lesson/')
     ? decodeURIComponent(rest.slice('lesson/'.length))
     : null;
-  const currentLesson: Lesson | null = lessons.find((l) => l.id === lessonId) ?? lessons[0] ?? null;
+  const currentLesson: Lesson | null = lessons?.find((l) => l.id === lessonId) ?? lessons?.[0] ?? null;
 
   if (!course) {
     return (
@@ -31,27 +31,37 @@ const CoursePage = ({ courses }: CoursePageProps) => {
     )
   }
 
+  const currentIndex = currentLesson ? lessons?.findIndex((l) => l.id === currentLesson.id) ?? -1 : -1;
+
   const goTo = (lesson: Lesson) => {
     navigate(`/course/${encodeURIComponent(course.id)}/lesson/${encodeURIComponent(lesson.id)}`);
+  }
+  const goNext = () => {
+    if (lessons && currentIndex >= 0 && currentIndex < lessons.length - 1) goTo(lessons[currentIndex + 1]);
+  }
+  const goPrev = () => {
+    if (lessons && currentIndex > 0) goTo(lessons[currentIndex - 1]);
   }
 
   return (
     <div className="grid h-[calc(100vh-61px)] grid-cols-[1fr_320px]">
-      <main className="overflow-y-auto p-4">
-        <LessonViewer
-          lesson={currentLesson}
-          course={course}
-        />
-      </main>
+      {currentLesson ?
+        (
+          <main className="overflow-y-auto p-4">
+            <LessonViewer
+              lesson={currentLesson}
+              course={course}
+              onNext={goNext}
+              onPrev={goPrev}
+              hasNext={!!lessons && currentIndex < lessons.length - 1}
+              hasPrev={currentIndex > 0}
+            />
+          </main>
+        ) : (
+          <div>This course has no supported lessons.</div>
+        )}
 
       <aside className="overflow-y-auto border-l border-zinc-800 p-3">
-        {/*<div className="mb-3">
-          <Link to="/" className="text-sm text-zinc-400 hover:text-zinc-200">
-            ← All courses
-          </Link>
-          <h2 className="mt-3">{course.name}</h2>
-        </div>*/}
-
         <CourseTree
           course={course}
           onSelect={goTo}
