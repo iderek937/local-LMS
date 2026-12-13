@@ -1,14 +1,16 @@
 import { Link, useNavigate, useParams } from "react-router";
-import type { Course, Lesson } from "../types"
+import type { Course, Lesson, Progress } from "../types"
 import CourseTree from "../components/CourseTree";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import LessonViewer from "../components/LessonViewer";
 
 type CoursePageProps = {
   courses: Course[];
+  progressMap: Map<string, Progress>;
+  upsertProgress: (p: Progress) => Promise<void>;
 };
 
-const CoursePage = ({ courses }: CoursePageProps) => {
+const CoursePage = ({ courses, progressMap, upsertProgress }: CoursePageProps) => {
   const { courseId, '*': rest } = useParams();
   const navigate = useNavigate();
   const course = courses.find((c) => c.id === decodeURIComponent((courseId ?? '')));
@@ -22,6 +24,15 @@ const CoursePage = ({ courses }: CoursePageProps) => {
     ? decodeURIComponent(rest.slice('lesson/'.length))
     : null;
   const currentLesson: Lesson | null = lessons?.find((l) => l.id === lessonId) ?? lessons?.[0] ?? null;
+
+  useEffect(() => {
+    if (course && !lessonId && lessons?.[0]) {
+      navigate(
+        `/course/${encodeURIComponent(course.id)}/lesson/${encodeURIComponent(lessons?.[0].id)}`,
+        {replace: true}
+      )
+    }
+  }, [course, lessons, lessonId, navigate]);
 
   if (!course) {
     return (
@@ -51,6 +62,8 @@ const CoursePage = ({ courses }: CoursePageProps) => {
             <LessonViewer
               lesson={currentLesson}
               course={course}
+              progress={progressMap.get(currentLesson.id)}
+              upsertProgress={upsertProgress}
               onNext={goNext}
               onPrev={goPrev}
               hasNext={!!lessons && currentIndex < lessons.length - 1}
@@ -64,6 +77,8 @@ const CoursePage = ({ courses }: CoursePageProps) => {
       <aside className="overflow-y-auto border-l border-zinc-800 p-3">
         <CourseTree
           course={course}
+          currentLessonId={currentLesson?.id ?? null}
+          progressMap={progressMap}
           onSelect={goTo}
         />
       </aside>
