@@ -82,5 +82,9 @@ export async function scanCourses(root: DirHandle): Promise<Course[]> {
     }
   }
 
-  return courses;
+  return sortByName(courses, (c) => c.name);
+}
+
+export function flattenLessons(courses: Course[]): Lesson[] {
+  return courses.flatMap((c) => c.sections.flatMap((s) => s.lessons));
 }
