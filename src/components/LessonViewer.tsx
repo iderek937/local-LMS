@@ -1,4 +1,6 @@
 import type { Course, Lesson, Progress } from "../types";
+import NoteViewer from "./NoteViewer";
+import PDFViewer from "./PDFViewer";
 import VideoPlayer from "./VideoPlayer";
 
 type Props = {
@@ -47,6 +49,18 @@ const LessonViewer = ({ lesson, course, progress, upsertProgress, onNext, onPrev
           progress={progress}
           upsertProgress={upsertProgress}
           onEndedNext={hasNext ? onNext: undefined}
+        />
+      )}
+
+      {lesson.type === 'note' && (
+        <NoteViewer
+          lesson={lesson}
+        />
+      )}
+
+      {lesson.type === 'pdf' && (
+        <PDFViewer
+          lesson={lesson}
         />
       )}
 
